@@ -10,7 +10,7 @@ It is available in the public domain and can be used free of charge.
 For this article, we used the original Java-based GVRS API to make a faithful transcription
 of the data from ETOPO1. To support the GVRS C-language API, we packaged the
 file using the Huffman-coding data compression algorithm. You can obtain the GVRS-formatted 
-version of ETOPO1, by downloading it from our companion Gridfour (Java) projcet at
+version of ETOPO1, by downloading it from our companion Gridfour (Java) project at
 [ETOPO1_v1.0.4_comp_huffman.gvrs](https://github.com/gwlucastrig/gridfour/releases/download/v1.0.4/ETOP_v1.0.4omp_huffman.gvrs)
 
 Here are a few statistics about the ETOPO1 data source:
@@ -207,7 +207,7 @@ geographic coordinates in the order latitude followed by longitude.
               place.name, place.latitude, place.longitude, fValue);
     }
 
-The results are shown below (and, yes, the the town of Coachella California really is below sea level). 
+The results are shown below (and, yes, the the town of Coachella really is below sea level). 
  
     Name                              Lat         Lon       Elevation (m)
     Auckland, NZ                    -36.840,    174.740,         15.0
@@ -253,7 +253,7 @@ call to the B-Spline interpolator is an exception to that rule.
 
 The table below shows the results. Rather than showing latitude and longitude
 for the place names, it presents the computed grid coordinates.
-As we might expect, none of them are exact matches for row and column values.
+As we might expect, none of resulting row and column values are exact integral coordinates.
  
     Name                              Row      Column      Elevation (m)
     Auckland, NZ                     3189.10,   21283.90,         15.2
