@@ -170,7 +170,7 @@ a set of Place elements with some arbitrarily chosen locations:
         {"La Ciudad de Mexico, MX",       19.4450,   -99.1335},
         {"La Paz, Bolivia",              -16.4945,   -68.1389},
         {"Mauna Kea, US",                 19.82093, -155.46814},
-        {"McMurdo Station., Antarctica", -77.85033,  166.69187},
+        {"McMurdo Station, Antarctica", -77.85033,  166.69187},
         {"Nantes, France",                47.218,     -1.5528},
         {"Pontypridd, Wales",             51.59406,   -3.32126},
         {"Quebec, QC, Canada",            46.81224,  -71.20520},
