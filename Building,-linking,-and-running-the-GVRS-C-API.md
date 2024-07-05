@@ -146,7 +146,9 @@ the zlib dependency in the link.
 There are a lot of choices for developing code under Windows.  So far, the Gridfour
 team has relied on Visual Studio for development. Visual Studio does include templates
 for cmake. For most of our development _so far_ we have just set up a simple C/C++
-solution and imported code as appropriate.
+solution and imported code as appropriate. When we needed to use cmake (as when
+building static library files), we did so outside of Visual Studio by
+using cmake from the system command window.
 
 ## Using zlib under windows
 If zlib is not available on your windows machine, you may download the source code from
