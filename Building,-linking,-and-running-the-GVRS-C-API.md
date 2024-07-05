@@ -62,6 +62,13 @@ EC2 compute instance designated the "t2.micro".
 The t2.micro is a 64-bit Intel(R) CPU with a 2.3 GHz clock rate and 1 gigabyte of memory.
 These resources were more than adequate to build and test the GVRS C API.
 
+> **Note:** A running ec2 instance consumes resources even after you log out
+> of an Amazon AWS sesssion.  So, as a courtesy when you are using the free tier,
+> you should stop your ec2 instance when it is going to be idle for an extended period.
+> Of course, there is also a practical reason for doing that. The 12-month free
+> tier allocates a total of 720 hourse of run time for your ec2 sessions. If you don't
+> stop your ec2 when you are not using it, you can burn through those 720 hours very quickly.
+
 ## Setting up the build machine
 We configured a t2.micro with Amazon's Linux and then installed gcc and cmake using the following:
 
@@ -109,7 +116,8 @@ following:
     ./GvrsRead ~/data/ETOPO1_v1.0.4_comp_huffman.gvrs
 
 ## Adding support for zlib
-To add support for zlib, we downloaded the source for zlib and installed it using cmake.
+To add support for zlib, we downloaded the source for zlib from the [zlib Home Site](https://zlib.net/).
+The zlib project uses cmake for its build. So we installed it using cmake.
 
     cd ~/work
     wget https://www.zlib.net/current/zlib.tar.gz
@@ -135,4 +143,56 @@ the zlib dependency in the link.
     ./GvrsRead ~/data/ETOPO1_v1.0.4_comp.gvrs
 
 # Building under Windows
-Text to follow.
+There are a lot of choices for developing code under Windows.  So far, the Gridfour
+team has relied on Visual Studio for development. Visual Studio does include templates
+for cmake. For most of our development _so far_ we have just set up a simple C/C++
+solution and imported code as appropriate.
+
+## Using zlib under windows
+If zlib is not available on your windows machine, you may download the source code from
+the [zlib Home Site](https://zlib.net/). The zlib library source distribution uses cmake.
+To build it, you will need a version of cmake installed on your system. If you have configured
+your Visual Studio installation with the cmake project template you should be able to
+find the cmake executable under the Visual Studio installation space. Look for cmake.exe under
+
+    c:\Program Files\Microsoft Visual Studio
+
+To build and install zlib, you may use the following sequence from a .bat script or
+from a Windows command window
+
+    set PATH=%PATH%;<path to cmake installation space on your system>
+    cd <main zlib source code folder>
+    cmake .
+    cmake --build . --config Release --target install
+
+The cmake build will attempt to store a static library zlibstatic.lib in C:\Program Files(x86)\zlib\lib and will create an include folder 
+under C:\Program Files(x86)\zlib\include. You will need to configure your Visual Studio solution to find them.
+
+To install under the C:\Program Files(x86), you make require Administrative privilege. If you prefer, you can omit the install target
+in your build
+
+    cmake --build . --config Release
+
+That command will create the zlib resources under the zlib source tree folder.
+
+Finally, the GVRS code depends on the compiler preprocessor definition **GVRS_ZLIB** to know whether it should build code using zlib.
+For your Visual Studio project, you should open your Project Property Page, C/C++ menu, Preprocessor and add GVRS_ZLIB to the Preprocessor Definitions.
+
+## Using cmake to build GVRS libraries on Windows
+
+You can use cmake to build GVRS libraries under Windows. But, if you wish to use zlib, there is one caveat.
+The cmake build looks for zlib resources under the standard C:\Program Files folder hierarchies.  So before
+you can build the GVRS C API with support for zlib, you need to ensure that zlib is available on your system.
+
+The sequence for building using cmake is:
+
+    cd <the GvrsC folder in the GridfourC hierarchy)
+    cmake .
+    cmake --build . --config Release
+
+or
+
+    cmake --build . --config Release --target install
+
+
+    
