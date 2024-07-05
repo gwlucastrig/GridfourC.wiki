@@ -133,9 +133,5 @@ the zlib dependency in the link.
     gcc -o GvrsRead -O3 -I../include GvrsRead.c ../install/lib64/libGvrsC.a -lm -lz
     ./GvrsRead ~/data/ETOPO1_v1.0.4_comp.gvrs
 
-
-
-Text to follow.
-
 # Building under Windows
 Text to follow.
