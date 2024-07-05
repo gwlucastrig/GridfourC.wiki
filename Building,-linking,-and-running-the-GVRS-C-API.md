@@ -57,7 +57,8 @@ Building the GVRS C API under Linux requires the following resources:
 To test the GVRS C API under Linux, we set up a Linux host under Amazon's AWS cloud,
 using their _Elastic Cloud Compute (EC2)_ service which provides a virtual computer.
 Because GVRS is a non-funded, volunteer-based development project, we were limited to the
-Amazon free tier which provides an entry-level compute instance designated the "t2.micro".
+Amazon free tier, 12-month trial subscription.  The free tier provides an entry-level
+EC2 compute instance designated the "t2.micro".
 The t2.micro is a 64-bit Intel(R) CPU with a 2.3 GHz clock rate and 1 gigabyte of memory.
 These resources were more than adequate to build and test the GVRS C API.
 
