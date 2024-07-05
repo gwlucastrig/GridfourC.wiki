@@ -63,10 +63,12 @@ These resources were more than adequate to build and test the GVRS C API.
 
 ## Setting up the build machine
 We configured a t2.micro with Amazon's Linux and then installed gcc and cmake using the following:
+
     sudo yum install -y gcc
     sudo yum install -y cmake
 
 We set up a space for sample data using the following:
+
     mkdir ~/data
     cd ~/data
     wget https://github.com/gwlucastrig/gridfour/releases/download/v1.0.4/ETOPO1_v1.0.4_comp_huffman.gvrs
@@ -76,6 +78,7 @@ The Huffman data-compression variation can be accessed without a dependency on t
 The ETOPO1_v1.0.4_comp.gvrs variation requires zlib.
 
 We set up a work space for the code and downloaded the GVRS C source distribution using the following:
+
     mkdir ~/work
     cd ~/work
     wget https://github.com/gwlucastrig/GridfourC/archive/refs/heads/main.zip
@@ -106,6 +109,7 @@ following:
 
 ## Adding support for zlib
 To add support for zlib, we downloaded the source for zlib and installed it using cmake.
+
     cd ~/work
     wget https://www.zlib.net/current/zlib.tar.gz
     gunzip -cd zlib.tar.gz | tar -xvf -
