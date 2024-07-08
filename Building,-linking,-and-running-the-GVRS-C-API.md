@@ -62,6 +62,12 @@ EC2 compute instance designated the "t2.micro".
 The t2.micro is a 64-bit Intel(R) CPU with a 2.3 GHz clock rate and 1 gigabyte of memory.
 These resources were more than adequate to build and test the GVRS C API.
 
+We also built and tested the GvrsC library on an Amazon t4g.nano which uses a CPU
+with an ARM architecture and comes with 0.5 gigabytes of memory. The GvrsC code
+compiled and linked under both Linux variants without code modifications or special
+compiler macros.
+
+
 > **Note:** A running ec2 instance consumes resources even after you log out
 > of an Amazon AWS sesssion.  So, as a courtesy when you are using the free tier,
 > you should stop your ec2 instance when it is going to be idle for an extended period.
