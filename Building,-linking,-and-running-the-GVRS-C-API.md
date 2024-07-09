@@ -148,6 +148,24 @@ the zlib dependency in the link.
     gcc -o GvrsRead -O3 -I../include GvrsRead.c ../install/lib64/libGvrsC.a -lm -lz
     ./GvrsRead ~/data/ETOPO1_v1.0.4_comp.gvrs
 
+## Building under Debian Linux
+To test the GvrsC library under an altrnate version of Linux, we configured a t2.micro with one of
+the Debian images provided by Amazon. The procedure was generally the same, except that we had
+to use Debian's "apt" utility rather than "yum".  Starting from a fresh instance, the first thing
+we needed to do was perform an _apt update_ in order to initialize apt's catalog of available
+software modules.
+
+    sudo apt update
+
+We were then able to install utilities as needed with the following commands:
+
+    sudo apt install unzip
+    sudo apt install gcc
+    sudo apt install cmake
+    sudo apt install wget
+
+With those utilities in place, the build proceded as described above. 
+ 
 # Building under Windows
 There are a lot of choices for developing code under Windows.  So far, the Gridfour
 team has relied on Visual Studio for development. Visual Studio does include templates
