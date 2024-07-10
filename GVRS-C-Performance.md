@@ -28,6 +28,8 @@ to run the tests was proportionately longer than it would have been with a dedic
 | Debian Linux     | x86_64 t2.micro     | 1.0 GiB | 4.714      |  49.49                   |
 | Amazon Linux     | ARM 64-bit t4g.nano | 0.5 GiB | 6.124      |  38.09                   |
 
-
-
+The timing results indicate that the GVRS C API can perform read operations at rates of at least
+40 million read operations per second even on low-end processors.  We were able to build
+and compile the code on each of the machines listed, including both Intel and ARM architectures
+(the t4g.nano is Amazon's Graviton 2 architecture, which is based on the ARM specification). 
     
