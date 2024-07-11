@@ -37,8 +37,11 @@ the cloud did show that the GVRS C API functions correctly across different vari
 of Linux and on different hardware.
 
 # Conclusion
-The timing results indicate that the GVRS C API can perform read operations at acceptable rates
-across a vaiety of platforms.  In future work, we hope to conduct testing on dedicated Linux
+One of the goals of the GVRS C software project is to provide an API that is frugal in its
+use of computer resources. To that end, we seek an efficient design and implementation.
+The fact that the code supported good throughput even on lower-end platforms, suggests that the
+software does not consume excessive resources and met its design goals.
+
+In future work, we hope to conduct testing on dedicated Linux
 processors and also on single-board computer configurations such as the Raspberry Pi.
-Our expectation is that processing rates will match or exceed those shown above.
     
