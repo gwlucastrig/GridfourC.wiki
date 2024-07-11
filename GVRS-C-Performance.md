@@ -7,12 +7,10 @@ performing a data read operation for each cell.
 
 For this test, we used the ETOPO1 data set. ETOPO1 is a global-scale grid of elevation and ocean-depth
 values that contains over 233 cells. For Windows, the test was run on a medium-size laptop computer
-with a solid-state drive (SSD). Because a dedicated Linux machine was not available for testing,
-we used virtual computer instances running on Amazon cloud-based services (Amazon EC2 instances).
-To do so, we took advantage of Amazon's free tier. Under the free tier, Amazon offers one of their lower-end
-virtual computer configurations, the _t2.micro_.  In addition to the Intel architectures (x86_64), we
-also tested using an Amazon _t4g.nano_ instance.  The t4g.nano runs on a Amazon Graviton 2 processor,
-which is based on the ARM architecture.
+with a solid-state drive (SSD). For testing under Linux, we used virtual computer instances
+running on Amazon cloud-based services (Amazon EC2 instances). Amazon offers a free tier which
+supports one of their lower-end virtual computer configurations, the _t2.micro_.  We also tested
+using some of their fee-based virtual computer configurations.
 
     Data source:   ETOPO1_v1.0.4.gvrs   (uncompressed)
     Raster size:   10800 x 21600 for 233280000 grid cells
@@ -23,6 +21,8 @@ which is based on the ARM architecture.
 | Operating System | Processor           | Memory  | Time (sec) | Operations (Million/sec) |
 | ---------------- | ------------------- | ------- | ---------- | ------------------------ |
 | Windows          | x86_64 2.2 GHz      | 16 GiB  | 2.012      | 116.06                   |
+| Amazon Linux     | x86_64 m6i.large    |  4 GiB  | 2.371      |  93.38                   |
+| Amazon Linux     | ARM m6g.large       |  4 GiB  | 5.202      |  44.84                   |
 | Amazon Linux     | x86_64 t2.micro     | 1.0 GiB | 4.847      |  48.13                   |
 | Debian Linux     | x86_64 t2.micro     | 1.0 GiB | 4.714      |  49.49                   |
 | Amazon Linux     | ARM 64-bit t4g.nano | 0.5 GiB | 6.124      |  38.09                   |
