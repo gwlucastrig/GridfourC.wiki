@@ -3,7 +3,8 @@
 The GvrsReadPerformance program implements a set of tests to evaluate the performance of different aspects
 of the GVRS C API read operation. The text below shows timing results for the Row-Major test which was run on
 a number of different platforms.  The Row-Major test loops over the cells in a raster grid on a row-by-row basis
-performing a data read operation for each cell.
+performing a data read operation for each cell. Row-Major is a particularly demanding test that exercises the
+full suite of functions for a GVRS read operation. As such, it provides a good benchmark for evaluating performance.
 
 For this test, we used the ETOPO1 data set. ETOPO1 is a global-scale grid of elevation and ocean-depth
 values that contains over 233 million data cells. For Windows, the test was run on a medium-size laptop computer
