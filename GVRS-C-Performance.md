@@ -6,7 +6,7 @@ a number of different platforms.  The Row-Major test loops over the cells in a r
 performing a data read operation for each cell.
 
 For this test, we used the ETOPO1 data set. ETOPO1 is a global-scale grid of elevation and ocean-depth
-values that contains over 233 cells. For Windows, the test was run on a medium-size laptop computer
+values that contains over 233 million data cells. For Windows, the test was run on a medium-size laptop computer
 with a solid-state drive (SSD). For testing under Linux, we used virtual computer instances
 running on Amazon cloud-based services (Amazon EC2 instances). Amazon offers a free tier which
 supports one of their lower-end virtual computer configurations, the _t2.micro_.  We also tested
@@ -21,13 +21,14 @@ using some of their fee-based virtual computer configurations.
 | Operating System | Processor           | Memory  | Time (sec) | Operations (Million/sec) |
 | ---------------- | ------------------- | ------- | ---------- | ------------------------ |
 | Windows          | x86_64 2.2 GHz      | 16 GiB  | 2.012      | 116.06                   |
-| Amazon Linux     | x86_64 m6i.large    |  4 GiB  | 2.371      |  93.38                   |
-| Amazon Linux     | ARM m6g.large       |  4 GiB  | 5.202      |  44.84                   |
+| Amazon Linux     | x86_64 m6i.large    |  8 GiB  | 2.371      |  93.38                   |
+| Amazon Linux     | AMD EPYC c6a.large  |  4 GiB  | 2.185      | 108.60                   |
+| Amazon Linux     | ARM m6g.large       |  8 GiB  | 5.202      |  44.84                   |
 | Amazon Linux     | x86_64 t2.micro     | 1.0 GiB | 4.847      |  48.13                   |
 | Debian Linux     | x86_64 t2.micro     | 1.0 GiB | 4.714      |  49.49                   |
 | Amazon Linux     | ARM 64-bit t4g.nano | 0.5 GiB | 6.124      |  38.09                   |
 
-The processing throughput for the Linux-based tests is substantially less than that
+The processing throughput for some of the Linux-based tests is substantially less than that
 of the Windows test.  This difference is due to the fact that the cloud-resident Linux
 instances ran in a virtual mode and only received a fraction of the processing capacity
 of the underlying hardware.  So the time required to run the tests was proportionately
