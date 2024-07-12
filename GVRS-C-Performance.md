@@ -37,6 +37,15 @@ longer than it would have been with a dedicated processor.  On the other hand, r
 the cloud did show that the GVRS C API functions correctly across different variations
 of Linux and on different hardware.
 
+## Memory use
+The amount of memory used by the GVRS C API is configurable. It is usually selected based
+on the needs of the application and the pattern-of-access for the data.  The largest contributor
+is the management of _tiles_, which are pieces of the virtual raster that are swapped in and
+out of memory on an as-needed basis. Tiles are managed using a _tile cache_ which is discussed
+in detail at our [Gridfour Project Notes](https://gwlucastrig.github.io/GridfourDocs/notes/VirtualRaster.html) page.
+The Row-Major test requires a tile cache configured for its "large" size.  The maximum memory use
+(including the cache and other components) for the Row-Major test was about 5 megabytes.
+
 # Conclusion
 One of the goals of the GVRS C software project is to provide an API that is frugal in its
 use of computer resources. To that end, we seek an efficient design and implementation.
