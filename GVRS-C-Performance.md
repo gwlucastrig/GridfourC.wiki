@@ -40,8 +40,8 @@ of Linux and on different hardware.
 # Conclusion
 One of the goals of the GVRS C software project is to provide an API that is frugal in its
 use of computer resources. To that end, we seek an efficient design and implementation.
-The fact that the code supported good throughput even on lower-end platforms, suggests that the
-software does not consume excessive resources and met its design goals.
+The fact that the code supports good throughput even on lower-end platforms, suggests that the
+software does not consume excessive resources and meets its design goals.
 
 In future work, we hope to conduct testing on dedicated Linux
 processors and also on single-board computer configurations such as the Raspberry Pi.
