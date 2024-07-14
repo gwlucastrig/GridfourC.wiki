@@ -107,8 +107,8 @@ it was not yet available to our development environment. Before installing zlib,
 the GVRS C API using the following:
 
     cd ~work/GridfourC-main/GvrsC
-    cmake .
-    cmake --build . --config Release --target install
+    cmake -DCMAKE_BUILD_TYPE=Release .
+    cmake --build . --target install
 
 These steps compiled the GVRS source code and created a library named libGvrsC.a in the subdirectory include/lib64.
 
