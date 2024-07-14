@@ -22,20 +22,20 @@ using some of their fee-based virtual computer configurations.
 | Operating System | Processor           | Memory  | Time (sec) | Operations (Million/sec) |
 | ---------------- | ------------------- | ------- | ---------- | ------------------------ |
 | Windows          | x86_64 2.2 GHz      | 16 GiB  | 2.012      | 116.06                   |
-| Amazon Linux     | x86_64 m6i.large    |  8 GiB  | 2.371      |  93.38                   |
-| Amazon Linux     | AMD EPYC c6a.large  |  4 GiB  | 2.185      | 108.60                   |
-| Amazon Linux     | ARM m6g.large       |  8 GiB  | 5.202      |  44.84                   |
-| Amazon Linux     | x86_64 t2.micro     | 1.0 GiB | 4.847      |  48.13                   |
-| Debian Linux     | x86_64 t2.micro     | 1.0 GiB | 4.714      |  49.49                   |
+| Amazon Linux     | x86_64 m6i.large    |  8 GiB  | 1.026      | 227.37                   |
+| Amazon Linux     | AMD EPYC c6a.large  |  4 GiB  | 0.981      | 237.79                   |
+| Amazon Linux     | ARM m6g.large       |  8 GiB  | 1.625      | 143.56                   |
+| Amazon Linux     | x86_64 t2.micro     | 1.0 GiB | 2.819      |  82.75                   |
+| Debian Linux     | x86_64 t2.micro     | 1.0 GiB | 2.816      |  82.84                   |
 | Amazon Linux     | ARM 64-bit t4g.nano | 0.5 GiB | 6.124      |  38.09                   |
 
-The processing throughput for some of the Linux-based tests is substantially less than that
-of the Windows test.  This difference is due to the fact that the cloud-resident Linux
-instances ran in a virtual mode and only received a fraction of the processing capacity
-of the underlying hardware.  So the time required to run the tests was proportionately
-longer than it would have been with a dedicated processor.  On the other hand, running on
-the cloud did show that the GVRS C API functions correctly across different variations
-of Linux and on different hardware.
+Amazon's m6i family of Intel(R) based processors attempts to strike a balance between memory
+and performance.  The c6a family is optimized for computation.  The GVRS C API does not
+implementation multi-threading at this time and does not take advantage of multi-core processor
+capabilities. 
+
+Running on the cloud shows that the GVRS C API functions correctly across different variations
+of Linux and on different hardware with acceptable performance.
 
 ## Memory use
 The amount of memory used by the GVRS C API is configurable. It is usually selected based
