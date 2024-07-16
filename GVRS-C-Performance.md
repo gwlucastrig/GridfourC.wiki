@@ -19,15 +19,15 @@ using some of their fee-based virtual computer configurations.
     File size:     455.9 MiB
     Data type:     2 byte integers
 
-| Operating System | Processor           | Memory  | Time (sec) | Operations (Million/sec) |
-| ---------------- | ------------------- | ------- | ---------- | ------------------------ |
-| Windows          | x86_64 2.2 GHz      | 16 GiB  | 2.012      | 116.06                   |
-| Amazon Linux     | x86_64 m6i.large    |  8 GiB  | 1.026      | 227.37                   |
-| Amazon Linux     | AMD EPYC c6a.large  |  4 GiB  | 0.981      | 237.79                   |
-| Amazon Linux     | ARM m6g.large       |  8 GiB  | 1.625      | 143.56                   |
-| Amazon Linux     | x86_64 t2.micro     | 1.0 GiB | 2.819      |  82.75                   |
-| Debian Linux     | x86_64 t2.micro     | 1.0 GiB | 2.816      |  82.84                   |
-| Amazon Linux     | ARM 64-bit t4g.nano | 0.5 GiB | 6.124      |  38.09                   |
+| Operating System | Processor                 | Memory  | Time (sec) | Operations (Million/sec) |
+| ---------------- | ------------------------- | ------- | ---------- | ------------------------ |
+| Windows          | Intel i7-8750H 2.2 GHz    | 16 GiB  | 2.012      | 116.06                   |
+| Amazon Linux     | m6i.large (Intel) 2.9 GHz |  8 GiB  | 1.026      | 227.37                   |
+| Amazon Linux     | c6a.large (AMD EPYC)      |  4 GiB  | 0.981      | 237.79                   |
+| Amazon Linux     | m6g.large (ARM)           |  8 GiB  | 1.625      | 143.56                   |
+| Amazon Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.819      |  82.75                   |
+| Debian Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.816      |  82.84                   |
+| Amazon Linux     | t4g.nano (ARM) 64-bit     | 0.5 GiB | 6.124      |  38.09                   |
 
 Amazon's m6i family of Intel(R) based processors attempts to strike a balance between memory
 and performance.  The c6a family is optimized for computation.  The GVRS C API does not
