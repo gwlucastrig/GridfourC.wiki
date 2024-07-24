@@ -46,6 +46,10 @@ in detail at our [Gridfour Project Notes](https://gwlucastrig.github.io/Gridfour
 The Row-Major test requires a tile cache configured for its "large" size.  The maximum memory use
 (including the cache and other components) for the Row-Major test was under 6 megabytes.
 
+On the other hand, the default "medium" cache size is more than adequate for many applications.
+Cache size depends, in part, on the configuration of the input GVRS data file.
+For the ETOPO1 data set, the medium cache size requires only 0.4 megabytes.
+
 # Conclusion
 One of the goals of the GVRS C software project is to provide an API that is frugal in its
 use of computer resources. To that end, we seek an efficient design and implementation.
