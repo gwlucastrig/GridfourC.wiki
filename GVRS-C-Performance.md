@@ -6,6 +6,7 @@ a number of different platforms.  The Row-Major test loops over the cells in a r
 performing a data read operation for each cell. Row-Major is a particularly demanding test that exercises the
 full suite of functions for a GVRS read operation. As such, it provides a good benchmark for evaluating performance.
 
+## Performance Test
 For this test, we used the ETOPO1 data set. ETOPO1 is a global-scale grid of elevation and ocean-depth
 values that contains over 233 million data cells. For Windows, the test was run on a medium-size laptop computer
 with a solid-state drive (SSD). For testing under Linux, we used virtual computer instances
@@ -21,7 +22,7 @@ using some of their fee-based virtual computer configurations.
 
 | Operating System | Processor                 | Memory  | Time (sec) | Operations (Million/sec) |
 | ---------------- | ------------------------- | ------- | ---------- | ------------------------ |
-| Windows          | Intel i7-8750H 2.2 GHz    | 16 GiB  | 2.012      | 116.06                   |
+| Windows          | Intel i7-8750H 2.2 GHz    | 16 GiB  | 1.892      | 123.30                   |
 | Amazon Linux     | m6i.large (Intel) 2.9 GHz |  8 GiB  | 1.026      | 227.37                   |
 | Amazon Linux     | c6a.large (AMD EPYC)      |  4 GiB  | 0.981      | 237.79                   |
 | Amazon Linux     | m6g.large (ARM 64-bit)    |  8 GiB  | 1.625      | 143.56                   |
