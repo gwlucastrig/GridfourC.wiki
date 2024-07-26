@@ -106,7 +106,7 @@ The zlib library was not installed "out of the box" when we created the Linux t2
 it was not yet available to our development environment. Before installing zlib, we built a version of
 the GVRS C API using the following:
 
-    cd ~work/GridfourC-main/GvrsC
+    cd ~/work/GridfourC-main/GvrsC
     cmake -DCMAKE_BUILD_TYPE=Release .
     cmake --build . --target install
 
