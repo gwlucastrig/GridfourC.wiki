@@ -26,8 +26,8 @@ using some of their fee-based virtual computer configurations.
 | Amazon Linux     | m6i.large (Intel) 2.9 GHz |  8 GiB  | 1.026      | 227.37                   |
 | Amazon Linux     | c6a.large (AMD EPYC)      |  4 GiB  | 0.981      | 237.79                   |
 | Amazon Linux     | m6g.large (ARM 64-bit)    |  8 GiB  | 1.625      | 143.56                   |
-| Amazon Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.689      |  86.75                   |
-| Debian Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.686      |  86.84                   |
+| Amazon Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.572      |  90.70                   |
+| Debian Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.559      |  91.15                   |
 | Amazon Linux     | t4g.nano (ARM 64-bit)     | 0.5 GiB | 6.124      |  38.09                   |
 
 Amazon's m6i family of Intel(R) based processors attempts to strike a balance between memory
