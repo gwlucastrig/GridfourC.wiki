@@ -38,6 +38,31 @@ capabilities.
 Running on the cloud shows that the GVRS C API functions correctly across different variations
 of Linux and on different hardware with acceptable performance.
 
+### Comparison with original Java-based implementation
+As a basis of comparison, we ran the original Java equivalent of the Row Major test on the
+same Windows laptop as was used to obtain the results above.
+ 
+| Implementation   | Time (sec) | Operations (Million/sec) |
+| ---------------- | ---------- | ------------------------ |
+| GVRS-C API       | 1.892      | 123.30                   |
+| GVRS-Java        | 2.094      | 111.39                   |
+
+The current GVRS-C implementation is a slight improvement over the original Java-based implementation,
+but the change is not dramatic.
+
+### Performance Bottlenecks
+Tests using the Linux _gprof_ utility indicate that 84% of the processing time for
+the Row-Major test occurs in a single function, GvrsElementReadInt.  The gprof value
+compensates for the time spent in internal function calls within the targeted function. 
+The large percentage of the processing time is contributed by just the code in GvrsElementReadInt.
+So that code is a candidate for futher investigation in seeking ways to improve processing throughput.
+
+The ETOPO1 product used for this test was stored without data compression.  When data compression is
+used, the GVRS-C API decompresses subsets of the source file on an as-needed basis.  When it does,
+there is an additional processing cost for decompressing data.  Performance issues related to
+data compression will be the topic of a future article.  For now, we note that the Row-Major test
+requires 4.8 seconds to process the compresed version of ETOPO1. 
+
 ## Memory use
 The amount of memory used by the GVRS C API is configurable. It is usually selected based
 on the needs of the application and the pattern-of-access for the data.  The largest contributor
