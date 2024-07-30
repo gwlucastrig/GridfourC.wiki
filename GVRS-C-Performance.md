@@ -64,7 +64,7 @@ to data compression will be the topic of a future article.  For now, we note tha
 requires 4.8 seconds to process the compressed version of ETOPO1. 
 
 ## Memory use
-The amount of memory used by the GVRS C API is configurable. It is usually selected based
+The amount of memory used by the GVRS C API is configurable. Software developers usually configure GVRS based
 on the needs of the application and the pattern-of-access for the data.  The largest contributor
 is the management of _tiles_, which are pieces of the virtual raster that are swapped in and
 out of memory on an as-needed basis. Tiles are managed using a _tile cache_ which is discussed
