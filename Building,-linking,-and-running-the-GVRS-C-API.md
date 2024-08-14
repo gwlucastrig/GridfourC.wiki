@@ -101,7 +101,7 @@ We set up a work space for the code and downloaded the GVRS C source distributio
 These steps extracted the GVRS C code tree to a directory called GridfourC-main.  The source
 code and header files for the C API is located in a subdirectory called GvrsC.
 
-## Building the libary using cmake
+## Building the library using cmake
 The zlib library was not installed "out of the box" when we created the Linux t2.micro instance. So at this point,
 it was not yet available to our development environment. Before installing zlib, we built a version of
 the GVRS C API using the following:
