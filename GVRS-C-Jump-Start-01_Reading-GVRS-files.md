@@ -35,22 +35,23 @@ by a factor of 30-to-1.
 
 The code snippet below illustrates the steps in opening a GVRS file.
 
-	Gvrs* gvrs = GvrsOpen("ETOPO1_v1.0.4_comp_huffman.gvrs", "r");
-	if (!gvrs) {
-		printf("Unable to open GVRS file, error code %d\n", GvrsError);
-		exit(GvrsError);
-	}
-	GvrsSummarize(gvrs, stdout);
-	gvrs = GvrsClose(gvrs);   // GvrsClose returns a null pointer.
+    Gvrs* gvrs;
+    int status = GvrsOpen(&gvrs, "ETOPO1_v1.0.4_comp_huffman.gvrs", "r");
+    if (!gvrs) {
+        printf("Unable to open GVRS file, error code %d\n", status);
+        exit(-1);
+    }
+    GvrsSummarize(gvrs, stdout);
+    status = GvrsClose(gvrs);   // GvrsClose cleans up all resources associated with its input
  
 The GvrsOpen() function is analogous to the fopen() function in the C standard library.
 It opens a GVRS file, then allocates and initializes memory needed to support file access.
 In this case, the file ETOPO1_v1.0.4_comp_huffman.gvrs was opened on a readonly basis.
 
+Most functions in the GVRS C API return a status of zero if they are successful
+and a non-zero error code if they are unsuccessful.
 If the GvrsOpen function encountered an error in attempting to open the file,
-it would return a null pointer.  The GVRS-C API implements a global variable, GvrsError,
-which is populated with an integer error code (analogous to the _errno_ variable
-defined in the C standard errno.h).
+it would set the local variable _gvrs_ (a pointer) to null and would return a non-zero status code.   
 
 Once the file is successfully opened, the code snippet prints a summary of the
 file organization to standard output and then closes the file.
@@ -123,7 +124,8 @@ they are always given in the order row first and column second. In the example t
 the GvrsElement structure we obtained for the name "z" is used to access the underlying
 data and obtain a value at the specified coordinates.
 
-    Gvrs* gvrs     = GvrsOpen("ETOPO1_v1.0.4_comp_huffman.gvrs", "r");
+    Gvrs* gvrs;
+    int status     = GvrsOpen(&gvrs, "ETOPO1_v1.0.4_comp_huffman.gvrs", "r");
     GvrsElement* e = GvrsGetElementByName(gvrs, "z");
 
     GvrsFloat fValue;
