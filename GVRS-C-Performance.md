@@ -26,8 +26,8 @@ using some of their fee-based virtual computer configurations.
 | Amazon Linux     | m6i.large (Intel) 2.9 GHz |  8 GiB  | 1.026      | 227.37                   |
 | Amazon Linux     | c6a.large (AMD EPYC)      |  4 GiB  | 0.981      | 237.79                   |
 | Amazon Linux     | m6g.large (ARM 64-bit)    |  8 GiB  | 1.625      | 143.56                   |
-| Amazon Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.572      |  90.70                   |
-| Debian Linux     | t2.micro (x86_64)         | 1.0 GiB | 2.559      |  91.15                   |
+| Amazon Linux     | t2.micro (x86_64)         | 1.0 GiB | 1.249      | 186.77                   |
+| Debian Linux     | t2.micro (x86_64)         | 1.0 GiB | 1.242      | 187.70                   |
 | Amazon Linux     | t4g.nano (ARM 64-bit)     | 0.5 GiB | 6.124      |  38.09                   |
 
 Amazon's m6i family of Intel(R) based processors attempts to strike a balance between memory
@@ -46,6 +46,21 @@ same Windows laptop as was used to obtain the results above.
 | ---------------- | ---------- | ------------------------ |
 | GVRS-C API       | 1.892      | 123.30                   |
 | GVRS-Java        | 2.094      | 111.39                   |
+
+We also conducted the test on a t2.micro running Amazon Linux. The Java test used Amazon's <i>corretto</i> JVM.
+One characteristic of an Amazon Elastic Cloud Computing (EC2) instance such as the t2.micro is that
+the underlying hardware may shared by other, unrelated processes. So there is no guarantee that a
+performance test will receive 100 percent of the CPU or supporting file system.  Typically,
+when there is contention for resources, performance tests will vary from run-to-run.
+In order to obtain the best and most consistent results from Amazon's t2.micro instance,
+we ran our tests during a period of time when we believed that Amazon's services
+were lightly loaded (early on a Sunday morning). Tests were repeated several times and the
+best results were recorded.
+
+| Implementation   | Time (sec) | Operations (Million/sec) |
+| ---------------- | ---------- | ------------------------ |
+| GVRS-C API       | 1.249      | 186.77                   |
+| GVRS-Java        | 1.819      | 128.27                   |
 
 The performance of the current GVRS-C implementation is a slight improvement over that of the original Java-based implementation.
 But the change is not dramatic.
