@@ -51,10 +51,12 @@ We also conducted the test on a t2.micro running Amazon Linux. The Java test use
 One characteristic of an Amazon Elastic Cloud Computing (EC2) instance such as the t2.micro is that
 the underlying hardware may be shared by other, unrelated processes. So there is no guarantee that a
 performance test will receive 100 percent of the CPU or supporting file system.  Typically,
-when there is contention for resources, performance tests will vary from run-to-run.
+when there is contention for resources, the time required to conduct a performance test will vary from run-to-run.
 In order to obtain the best and most consistent results from Amazon's t2.micro instance,
 we ran our tests during a period of time when we believed that Amazon's services
-were lightly loaded (early on a Sunday morning). Tests were repeated several times and the
+were lightly loaded (early on a Sunday morning). When we did so, we obtained reasonably consistent
+timing results from test-to-test.  That result led us to believe that our speculation about
+service loading was well founded. Tests were repeated several times and the
 best results were recorded.
 
 | Implementation   | Time (sec) | Operations (Million/sec) |
