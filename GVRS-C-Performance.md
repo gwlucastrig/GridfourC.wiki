@@ -49,7 +49,7 @@ same Windows laptop as was used to obtain the results above.
 
 We also conducted the test on a t2.micro running Amazon Linux. The Java test used Amazon's <i>corretto</i> JVM.
 One characteristic of an Amazon Elastic Cloud Computing (EC2) instance such as the t2.micro is that
-the underlying hardware may shared by other, unrelated processes. So there is no guarantee that a
+the underlying hardware may be shared by other, unrelated processes. So there is no guarantee that a
 performance test will receive 100 percent of the CPU or supporting file system.  Typically,
 when there is contention for resources, performance tests will vary from run-to-run.
 In order to obtain the best and most consistent results from Amazon's t2.micro instance,
