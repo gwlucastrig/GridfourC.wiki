@@ -38,6 +38,16 @@ capabilities.
 Running on the cloud shows that the GVRS C API functions correctly across different variations
 of Linux and on different hardware with acceptable performance.
 
+### Raspberry PI 5
+The performance test on the GVRS C API on a Raspberry PI 5 single-board computer
+was configured to use a copy of the input ETOPO1_v1.0.4.gvrs file stored on the Micro SD
+card file system. Even running with the slower file system, the API provided
+reasonable performance.
+
+| Operating System     | Time (sec) | Operations (Million/sec) |
+| -------------------- | ---------- | ------------------------ |
+| Raspberry Pi 5 Linux | 5.821      | 40.08                    |
+
 ### Comparison with original Java-based implementation
 As a basis of comparison, we ran the original Java equivalent of the Row Major test on the
 same Windows laptop as was used to obtain the results above.
