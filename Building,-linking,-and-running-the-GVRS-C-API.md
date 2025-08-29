@@ -121,6 +121,9 @@ following:
     gcc -o GvrsRead -O3 -I../include GvrsRead.c ../install/lib64/libGvrsC.a -lm
     ./GvrsRead ~/data/ETOPO1_v1.0.4_comp_huffman.gvrs
 
+Under some Linux variants, you make find that the path to libraries under the install directory
+is a little different.  For example, under Raspberry PI, we used ../install/lib/libGvrsC.a
+
 ## Adding support for zlib
 To add support for zlib, we downloaded the source for zlib from the [zlib Home Site](https://zlib.net/).
 The zlib project uses cmake for its build. So we installed it using cmake.
