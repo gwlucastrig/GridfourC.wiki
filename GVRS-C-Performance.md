@@ -40,13 +40,14 @@ of Linux and on different hardware with acceptable performance.
 
 ### Raspberry PI 5
 The performance test on the GVRS C API on a Raspberry PI 5 single-board computer
-was configured to use a copy of the input ETOPO1_v1.0.4.gvrs file stored on the Micro SD
-card file system. Even running with the slower file system, the API provided
+was configured to use copies of the input ETOPO1_v1.0.4.gvrs and ETOPO1_v1.0.4_comp.gvrs
+files stored on the Micro SD card file system. Even running with the slower file system, the API provided
 reasonable performance.
 
-| Operating System     | Time (sec) | Operations (Million/sec) |
-| -------------------- | ---------- | ------------------------ |
-| Raspberry Pi 5 Linux | 5.821      | 40.08                    |
+| Operating System     | Version      | Time (sec) | Operations (Million/sec) |
+| -------------------- | ------------ |----------- | ------------------------ |
+| Raspberry Pi 5 Linux | Uncompressed |1.71        | 136.6                    |
+| Raspberry Pu 5 Linux | Compressed   |5.239       | 44.5                     |
 
 ### Comparison with original Java-based implementation
 As a basis of comparison, we ran the original Java equivalent of the Row Major test on the
