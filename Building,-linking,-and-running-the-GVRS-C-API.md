@@ -123,6 +123,9 @@ following:
 
 Under some Linux variants, you make find that the path to libraries under the install directory
 is a little different.  For example, under Raspberry PI, we used ../install/lib/libGvrsC.a
+as shown below:
+
+    gcc -o GvrsRead -O3 -I../include GvrsRead.c ../install/lib/libGvrsC.a -lm
 
 ## Adding support for zlib
 To add support for zlib, we downloaded the source for zlib from the [zlib Home Site](https://zlib.net/).
