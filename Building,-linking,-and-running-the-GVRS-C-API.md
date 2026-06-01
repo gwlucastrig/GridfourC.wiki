@@ -147,7 +147,7 @@ the zlib dependency in the link.
 
     cd ~work/GridfourC-main/GvrsC
     cmake --build . --target clean
-    cmake .
+    cmake -DCMAKE_BUILD_TYPE=Release .
     cmake --build . --config Release --target install
 
     cd examples
