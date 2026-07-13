@@ -47,7 +47,7 @@ reasonable performance.
 | Operating System     | Version      | Time (sec) | Operations (Million/sec) |
 | -------------------- | ------------ |----------- | ------------------------ |
 | Raspberry Pi 5 Linux | Uncompressed |1.71        | 136.6                    |
-| Raspberry Pu 5 Linux | Compressed   |5.239       | 44.5                     |
+| Raspberry Pi 5 Linux | Compressed   |5.239       | 44.5                     |
 
 ### Comparison with original Java-based implementation
 As a basis of comparison, we ran the original Java equivalent of the Row Major test on the
